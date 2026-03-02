@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Keanu Reeves • Official | 129M Views</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #000;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 42px;
+            height: 42px;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+            background-size: 300% 300%;
+            animation: rotateRing 3s linear infinite, glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes rotateRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(225, 48, 108, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(225, 48, 108, 0.9); }
+        }
+
+        .avatar {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #000;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .live-badge {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: #00d26a;
+            color: #000;
+            font-size: 8px;
+            font-weight: 800;
+            padding: 2px 5px;
+            border-radius: 10px;
+            border: 2px solid #000;
+            animation: livePulse 2s infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .username-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .username {
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.3px;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #3897f0, #1877f2);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .verified-badge::before {
+            content: "✓";
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .verified-badge::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 151, 240, 0.5);
+            animation: verifiedPulse 2s infinite;
+        }
+
+        @keyframes verifiedPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0; }
+        }
+
+        .location {
+            font-size: 12px;
+            color: #8e8e8e;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .more-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .main-content {
+            margin-top: 70px;
+        }
+
+        .viral-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px;
+            background: linear-gradient(90deg, rgba(225,48,108,0.1), rgba(56,151,240,0.1));
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .viral-stat {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .viral-number {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .viral-label {
+            font-size: 10px;
+            color: #8e8e8e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .trending-badge {
+            position: absolute;
+            top: -8px;
+            right: -20px;
+            background: linear-gradient(45deg, #ff0050, #ff6b6b);
+            color: #fff;
+            font-size: 8px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 20px;
+            animation: trendingPulse 1.5s infinite;
+        }
+
+        @keyframes trendingPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .gallery-container {
+            position: relative;
+            background: #000;
+        }
+
+        .gallery {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .gallery::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 50vh;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .indicators {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #e1306c;
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        .engagement-section {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .left-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 4px;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.9);
+        }
+
+        .action-btn.liked {
+            color: #ed4956;
+            animation: heartBeat 0.5s;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        .action-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .likes-count {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .world-emoji {
+            animation: rotate 4s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .caption {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .caption .user {
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .caption .verified-inline {
+            display: inline-flex;
+            width: 14px;
+            height: 14px;
+            background: #3897f0;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .hashtag {
+            color: #3897f0;
+            cursor: pointer;
+        }
+
+        .timestamp {
+            color: #8e8e8e;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comments-section {
+            padding: 16px;
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .view-comments {
+            color: #8e8e8e;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .sort-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .comment {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .comment-avatar.verified-user {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743);
+            padding: 2px;
+        }
+
+        .comment-avatar.verified-user::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            z-index: -1;
+            animation: rotateRing 3s linear infinite;
+        }
+
+        .comment-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000;
+        }
+
+        .comment-content {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .comment-user {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .comment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: linear-gradient(135deg, #3897f0, #1877f2);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .comment-flag {
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        .comment-text {
+            font-size: 13px;
+            color: #e0e0e0;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .comment-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            color: #8e8e8e;
+            align-items: center;
+        }
+
+        .comment-meta span {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .comment-meta span:hover {
+            color: #fff;
+        }
+
+        .comment-like {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+        }
+
+        .whatsapp-form-container {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .whatsapp-form-container::before {
+            content: "💬";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .whatsapp-icon {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .form-title {
+            flex: 1;
+        }
+
+        .form-title h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .form-title p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.95;
+        }
+
+        .country-select {
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            color: #000;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .country-code {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .phone-input {
+            flex: 1;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            color: #000;
+            outline: none;
+        }
+
+        .phone-input::placeholder {
+            color: #666;
+        }
+
+        textarea.form-input {
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            color: #000;
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .submit-whatsapp {
+            width: 100%;
+            background: #000;
+            color: #25d366;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+        }
+
+        .submit-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .heart-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 120px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+            z-index: 10;
+        }
+
+        .heart-overlay.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="user-info">
+            <div class="avatar-container">
+                <div class="avatar-ring"></div>
+                <div class="avatar">
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.moonshot.cn/10219.jpg" alt="Keanu Reeves">
+                </div>
+                <div class="live-badge">LIVE</div>
+            </div>
+            <div>
+                <div class="username-row">
+                    <span class="username">keanureeves</span>
+                    <span class="verified-badge"></span>
+                </div>
+                <div class="location">📍 Hollywood, USA 🇺🇸</div>
+            </div>
+        </div>
+        <button class="more-btn">⋯</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Viral Stats -->
+        <div class="viral-stats">
+            <div class="viral-stat">
+                <div class="stat-icon">👁️</div>
+                <div class="viral-number">129M</div>
+                <div class="viral-label">Views</div>
+            </div>
+            <div class="viral-stat">
+                <div class="stat-icon" style="animation-delay: 0.2s;">❤️</div>
+                <div class="viral-number">50M</div>
+                <div class="viral-label">Likes</div>
+                <div class="trending-badge">#1</div>
+            </div>
+            <div class="viral-stat">
+                <div class="stat-icon" style="animation-delay: 0.4s;">💬</div>
+                <div class="viral-number">2.4M</div>
+                <div class="viral-label">Comments</div>
+            </div>
+            <div class="viral-stat">
+                <div class="stat-icon" style="animation-delay: 0.6s;">✈️</div>
+                <div class="viral-number">8.9M</div>
+                <div class="viral-label">Shares</div>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery-container">
+            <div class="gallery" id="gallery">
+                <div class="slide">
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.moonshot.cn/10219.jpg" alt="Keanu Reeves">
+                    <div class="heart-overlay" id="heartOverlay">❤️</div>
+                </div>
+                <div class="slide">
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.moonshot.cn/10219(1).jpg" alt="Keanu Reeves">
+                    <div class="heart-overlay">❤️</div>
+                </div>
+            </div>
+            <div class="slide-counter" id="counter">1 / 2</div>
+            <div class="indicators" id="indicators">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <!-- Engagement -->
+        <div class="engagement-section">
+            <div class="action-bar">
+                <div class="left-actions">
+                    <button class="action-btn" id="likeBtn">
+                        ❤️
+                        <span class="action-count">50M</span>
+                    </button>
+                    <button class="action-btn">
+                        💬
+                        <span class="action-count">2.4M</span>
+                    </button>
+                    <button class="action-btn">
+                        ✈️
+                        <span class="action-count">Share</span>
+                    </button>
+                </div>
+                <button class="action-btn">🔖</button>
+            </div>
+            <div class="likes-count">
+                <span class="world-emoji">🌍</span>
+                Liked by <strong>officialtomcruise</strong>, <strong>therock</strong> and <strong>50,000,000 others</strong>
+            </div>
+            <div class="caption">
+                <span class="user">keanureeves</span>
+                <span class="verified-inline">✓</span>
+                Thank you to my amazing fans from all around the world! <span class="world-emoji">🌍</span> Your support means everything to me. Drop your country and WhatsApp below to get exclusive updates! <span class="hashtag">#KeanuReeves</span> <span class="hashtag">#Matrix</span> <span class="hashtag">#JohnWick</span>
+            </div>
+            <div class="timestamp">Trending in 94 countries • 2 hours ago</div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+            <div class="comments-header">
+                <span class="view-comments">Top comments from 195 countries</span>
+                <button class="sort-btn">🔥 Top ▾</button>
+            </div>
+
+            <!-- Comment 1 - Verified -->
+            <div class="comment">
+                <div class="comment-avatar verified-user">
+                    <div class="comment-avatar-inner">🇺🇸</div>
+                </div>
+                <div class="comment-content">
+                    <div class="comment-header">
+                        <span class="comment-user">sarah_losangeles</span>
+                        <span class="comment-badge">✓ Verified</span>
+                        <span class="comment-flag">🇺🇸</span>
+                    </div>
+                    <div class="comment-text">You're breathtaking! ❤️🇺🇸 Can't wait for John Wick 5!</div>
+                    <div class="comment-meta">
+                        <span>2h</span>
+                        <span>Reply</span>
+                        <span>Translate</span>
+                        <span class="comment-like">❤️ 45.2K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comment 2 -->
+            <div class="comment">
+                <div class="comment-avatar" style="background: linear-gradient(45deg, #ff6b6b, #feca57);">
+                    <div class="comment-avatar-inner">🇬🇧</div>
+                </div>
+                <div class="comment-content">
+                    <div class="comment-header">
+                        <span class="comment-user">james_london</span>
+                        <span class="comment-flag">🇬🇧</span>
+                    </div>
+                    <div class="comment-text">The Matrix changed my life! Thank you for everything! 🎬</div>
+                    <div class="comment-meta">
+                        <span>1h</span>
+                        <span>Reply</span>
+                        <span class="comment-like">🤍 23.1K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comment 3 - Verified -->
+            <div class="comment">
+                <div class="comment-avatar verified-user">
+                    <div class="comment-avatar-inner">🇯🇵</div>
+                </div>
+                <div class="comment-content">
+                    <div class="comment-header">
+                        <span class="comment-user">yuki_tokyo</span>
+                        <span class="comment-badge">✓ Verified</span>
+                        <span class="comment-flag">🇯🇵</span>
+                    </div>
+                    <div class="comment-text">Japan loves you! ♥️🇯🇵 You're a legend here!</div>
+                    <div class="comment-meta">
+                        <span>45m</span>
+                        <span>Reply</span>
+                        <span>Translate</span>
+                        <span class="comment-like">❤️ 67.8K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comment 4 -->
+            <div class="comment">
+                <div class="comment-avatar" style="background: linear-gradient(45deg, #667eea, #764ba2);">
+                    <div class="comment-avatar-inner">🇧🇷</div>
+                </div>
+                <div class="comment-content">
+                    <div class="comment-header">
+                        <span class="comment-user">maria_rio</span>
+                        <span class="comment-flag">🇧🇷</span>
+                    </div>
+                    <div class="comment-text">Brazil is watching! Big fan from Rio! 🙏</div>
+                    <div class="comment-meta">
+                        <span>30m</span>
+                        <span>Reply</span>
+                        <span class="comment-like">🤍 34.5K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comment 5 -->
+            <div class="comment">
+                <div class="comment-avatar" style="background: linear-gradient(45deg, #11998e, #38ef7d);">
+                    <div class="comment-avatar-inner">🇦🇺</div>
+                </div>
+                <div class="comment-content">
+                    <div class="comment-header">
+                        <span class="comment-user">mike_sydney</span>
+                        <span class="comment-flag">🇦🇺</span>
+                    </div>
+                    <div class="comment-text">Australia loves you! Come visit us soon! 😍</div>
+                    <div class="comment-meta">
+                        <span>15m</span>
+                        <span>Reply</span>
+                        <span>Translate</span>
+                        <span class="comment-like">🤍 28.9K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Form -->
+            <div class="whatsapp-form-container">
+                <div class="form-header">
+                    <div class="whatsapp-icon">💬</div>
+                    <div class="form-title">
+                        <h3>Message Keanu Directly</h3>
+                        <p>Get exclusive updates on WhatsApp</p>
+                    </div>
+                </div>
+                
+                <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <label class="form-label">Select Your Country</label>
+                        <select class="country-select" id="countrySelect" onchange="updateCountryCode()" required>
+                            <option value="">Choose your country...</option>
+                            <option value="US" data-code="+1" data-flag="🇺🇸">🇺🇸 United States</option>
+                            <option value="GB" data-code="+44" data-flag="🇬🇧">🇬🇧 United Kingdom</option>
+                            <option value="CA" data-code="+1" data-flag="🇨🇦">🇨🇦 Canada</option>
+                            <option value="AU" data-code="+61" data-flag="🇦🇺">🇦🇺 Australia</option>
+                            <option value="DE" data-code="+49" data-flag="🇩🇪">🇩🇪 Germany</option>
+                            <option value="FR" data-code="+33" data-flag="🇫🇷">🇫🇷 France</option>
+                            <option value="JP" data-code="+81" data-flag="🇯🇵">🇯🇵 Japan</option>
+                            <option value="BR" data-code="+55" data-flag="🇧🇷">🇧🇷 Brazil</option>
+                            <option value="IN" data-code="+91" data-flag="🇮🇳">🇮🇳 India</option>
+                            <option value="MX" data-code="+52" data-flag="🇲🇽">🇲🇽 Mexico</option>
+                            <option value="IT" data-code="+39" data-flag="🇮🇹">🇮🇹 Italy</option>
+                            <option value="ES" data-code="+34" data-flag="🇪🇸">🇪🇸 Spain</option>
+                            <option value="KR" data-code="+82" data-flag="🇰🇷">🇰🇷 South Korea</option>
+                            <option value="CN" data-code="+86" data-flag="🇨🇳">🇨🇳 China</option>
+                            <option value="RU" data-code="+7" data-flag="🇷🇺">🇷🇺 Russia</option>
+                            <option value="ZA" data-code="+27" data-flag="🇿🇦">🇿🇦 South Africa</option>
+                            <option value="NL" data-code="+31" data-flag="🇳🇱">🇳🇱 Netherlands</option>
+                            <option value="SE" data-code="+46" data-flag="🇸🇪">🇸🇪 Sweden</option>
+                            <option value="NO" data-code="+47" data-flag="🇳🇴">🇳🇴 Norway</option>
+                            <option value="DK" data-code="+45" data-flag="🇩🇰">🇩🇰 Denmark</option>
+                            <option value="FI" data-code="+358" data-flag="🇫🇮">🇫🇮 Finland</option>
+                            <option value="PL" data-code="+48" data-flag="🇵🇱">🇵🇱 Poland</option>
+                            <option value="TR" data-code="+90" data-flag="🇹🇷">🇹🇷 Turkey</option>
+                            <option value="SA" data-code="+966" data-flag="🇸🇦">🇸🇦 Saudi Arabia</option>
+                            <option value="AE" data-code="+971" data-flag="🇦🇪">🇦🇪 UAE</option>
+                            <option value="EG" data-code="+20" data-flag="🇪🇬">🇪🇬 Egypt</option>
+                            <option value="AR" data-code="+54" data-flag="🇦🇷">🇦🇷 Argentina</option>
+                            <option value="CO" data-code="+57" data-flag="🇨🇴">🇨🇴 Colombia</option>
+                            <option value="CL" data-code="+56" data-flag="🇨🇱">🇨🇱 Chile</option>
+                            <option value="PE" data-code="+51" data-flag="🇵🇪">🇵🇪 Peru</option>
+                            <option value="VE" data-code="+58" data-flag="🇻🇪">🇻🇪 Venezuela</option>
+                            <option value="ID" data-code="+62" data-flag="🇮🇩">🇮🇩 Indonesia</option>
+                            <option value="TH" data-code="+66" data-flag="🇹🇭">🇹🇭 Thailand</option>
+                            <option value="VN" data-code="+84" data-flag="🇻🇳">🇻🇳 Vietnam</option>
+                            <option value="PH" data-code="+63" data-flag="🇵🇭">🇵🇭 Philippines</option>
+                            <option value="MY" data-code="+60" data-flag="🇲🇾">🇲🇾 Malaysia</option>
+                            <option value="SG" data-code="+65" data-flag="🇸🇬">🇸🇬 Singapore</option>
+                            <option value="NZ" data-code="+64" data-flag="🇳🇿">🇳🇿 New Zealand</option>
+                            <option value="IE" data-code="+353" data-flag="🇮🇪">🇮🇪 Ireland</option>
+                            <option value="AT" data-code="+43" data-flag="🇦🇹">🇦🇹 Austria</option>
+                            <option value="CH" data-code="+41" data-flag="🇨🇭">🇨🇭 Switzerland</option>
+                            <option value="BE" data-code="+32" data-flag="🇧🇪">🇧🇪 Belgium</option>
+                            <option value="PT" data-code="+351" data-flag="🇵🇹">🇵🇹 Portugal</option>
+                            <option value="GR" data-code="+30" data-flag="🇬🇷">🇬🇷 Greece</option>
+                            <option value="CZ" data-code="+420" data-flag="🇨🇿">🇨🇿 Czech Republic</option>
+                            <option value="HU" data-code="+36" data-flag="🇭🇺">🇭🇺 Hungary</option>
+                            <option value="RO" data-code="+40" data-flag="🇷🇴">🇷🇴 Romania</option>
+                            <option value="BG" data-code="+359" data-flag="🇧🇬">🇧🇬 Bulgaria</option>
+                            <option value="HR" data-code="+385" data-flag="🇭🇷">🇭🇷 Croatia</option>
+                            <option value="RS" data-code="+381" data-flag="🇷🇸">🇷🇸 Serbia</option>
+                            <option value="UA" data-code="+380" data-flag="🇺🇦">🇺🇦 Ukraine</option>
+                            <option value="BY" data-code="+375" data-flag="🇧🇾">🇧🇾 Belarus</option>
+                            <option value="KZ" data-code="+7" data-flag="🇰🇿">🇰🇿 Kazakhstan</option>
+                            <option value="UZ" data-code="+998" data-flag="🇺🇿">🇺🇿 Uzbekistan</option>
+                            <option value="AZ" data-code="+994" data-flag="🇦🇿">🇦🇿 Azerbaijan</option>
+                            <option value="GE" data-code="+995" data-flag="🇬🇪">🇬🇪 Georgia</option>
+                            <option value="AM" data-code="+374" data-flag="🇦🇲">🇦🇲 Armenia</option>
+                            <option value="IL" data-code="+972" data-flag="🇮🇱">🇮🇱 Israel</option>
+                            <option value="JO" data-code="+962" data-flag="🇯🇴">🇯🇴 Jordan</option>
+                            <option value="LB" data-code="+961" data-flag="🇱🇧">🇱🇧 Lebanon</option>
+                            <option value="IQ" data-code="+964" data-flag="🇮🇶">🇮🇶 Iraq</option>
+                            <option value="IR" data-code="+98" data-flag="🇮🇷">🇮🇷 Iran</option>
+                            <option value="PK" data-code="+92" data-flag="🇵🇰">🇵🇰 Pakistan</option>
+                            <option value="BD" data-code="+880" data-flag="🇧🇩">🇧🇩 Bangladesh</option>
+                            <option value="LK" data-code="+94" data-flag="🇱🇰">🇱🇰 Sri Lanka</option>
+                            <option value="NP" data-code="+977" data-flag="🇳🇵">🇳🇵 Nepal</option>
+                            <option value="MM" data-code="+95" data-flag="🇲🇲">🇲🇲 Myanmar</option>
+                            <option value="KH" data-code="+855" data-flag="🇰🇭">🇰🇭 Cambodia</option>
+                            <option value="LA" data-code="+856" data-flag="🇱🇦">🇱🇦 Laos</option>
+                            <option value="MN" data-code="+976" data-flag="🇲🇳">🇲🇳 Mongolia</option>
+                            <option value="AF" data-code="+93" data-flag="🇦🇫">🇦🇫 Afghanistan</option>
+                            <option value="TM" data-code="+993" data-flag="🇹🇲">🇹🇲 Turkmenistan</option>
+                            <option value="KG" data-code="+996" data-flag="🇰🇬">🇰🇬 Kyrgyzstan</option>
+                            <option value="TJ" data-code="+992" data-flag="🇹🇯">🇹🇯 Tajikistan</option>
+                            <option value="BT" data-code="+975" data-flag="🇧🇹">🇧🇹 Bhutan</option>
+                            <option value="MV" data-code="+960" data-flag="🇲🇻">🇲🇻 Maldives</option>
+                            <option value="BN" data-code="+673" data-flag="🇧🇳">🇧🇳 Brunei</option>
+                            <option value="IS" data-code="+354" data-flag="🇮🇸">🇮🇸 Iceland</option>
+                            <option value="MT" data-code="+356" data-flag="🇲🇹">🇲🇹 Malta</option>
+                            <option value="CY" data-code="+357" data-flag="🇨🇾">🇨🇾 Cyprus</option>
+                            <option value="LU" data-code="+352" data-flag="🇱🇺">🇱🇺 Luxembourg</option>
+                            <option value="MC" data-code="+377" data-flag="🇲🇨">🇲🇨 Monaco</option>
+                            <option value="LI" data-code="+423" data-flag="🇱🇮">🇱🇮 Liechtenstein</option>
+                            <option value="AD" data-code="+376" data-flag="🇦🇩">🇦🇩 Andorra</option>
+                            <option value="SM" data-code="+378" data-flag="🇸🇲">🇸🇲 San Marino</option>
+                            <option value="VA" data-code="+379" data-flag="🇻🇦">🇻🇦 Vatican City</option>
+                            <option value="AL" data-code="+355" data-flag="🇦🇱">🇦🇱 Albania</option>
+                            <option value="BA" data-code="+387" data-flag="🇧🇦">🇧🇦 Bosnia</option>
+                            <option value="ME" data-code="+382" data-flag="🇲🇪">🇲🇪 Montenegro</option>
+                            <option value="MK" data-code="+389" data-flag="🇲🇰">🇲🇰 North Macedonia</option>
+                            <option value="SI" data-code="+386" data-flag="🇸🇮">🇸🇮 Slovenia</option>
+                            <option value="SK" data-code="+421" data-flag="🇸🇰">🇸🇰 Slovakia</option>
+                            <option value="LT" data-code="+370" data-flag="🇱🇹">🇱🇹 Lithuania</option>
+                            <option value="LV" data-code="+371" data-flag="🇱🇻">🇱🇻 Latvia</option>
+                            <option value="EE" data-code="+372" data-flag="🇪🇪">🇪🇪 Estonia</option>
+                            <option value="MD" data-code="+373" data-flag="🇲🇩">🇲🇩 Moldova</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Your WhatsApp Number</label>
+                        <div class="phone-input-wrapper">
+                            <div class="country-code" id="countryCode">+1</div>
+                            <input type="tel" class="phone-input" id="phoneNumber" placeholder="234 567 8900" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Your Message to Keanu</label>
+                        <textarea class="form-input" id="messageText" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-whatsapp">
+                        <span>📱</span>
+                        <span>Send Message via WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 Keanu Reeves. All rights reserved.</p>
+            <p style="margin-top: 8px; opacity: 0.7;">Made with ❤️ for fans worldwide</p>
+        </div>
+    </div>
+
+    <script>
+        // Country code update
+        function updateCountryCode() {
+            const select = document.getElementById('countrySelect');
+            const selectedOption = select.options[select.selectedIndex];
+            const code = selectedOption.getAttribute('data-code') || '+1';
+            document.getElementById('countryCode').textContent = code;
+        }
+
+        // Send to WhatsApp
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            
+            const countrySelect = document.getElementById('countrySelect');
+            const selectedOption = countrySelect.options[countrySelect.selectedIndex];
+            const country = selectedOption.text;
+            const flag = selectedOption.getAttribute('data-flag') || '🏳️';
+            const code = document.getElementById('countryCode').textContent;
+            const phone = document.getElementById('phoneNumber').value;
+            const message = document.getElementById('messageText').value;
+            
+            // Format message for Keanu
+            const fullMessage = `*New Fan Message for Keanu Reeves*%0A%0A` +
+                               `*From:* ${flag} ${country}%0A` +
+                               `*Phone:* ${code} ${phone}%0A%0A` +
+                               `*Message:*%0A${message}%0A%0A` +
+                               `— Sent from Official Fan Page`;
+            
+            // Open WhatsApp with pre-filled message to +48729971441
+            const whatsappUrl = `https://wa.me/48729971441?text=${fullMessage}`;
+            
+            // Open in new tab
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Gallery functionality
+        const gallery = document.getElementById('gallery');
+        const dots = document.querySelectorAll('.dot');
+        const counter = document.getElementById('counter');
+
+        gallery.addEventListener('scroll', () => {
+            const scrollLeft = gallery.scrollLeft;
+            const slideWidth = gallery.clientWidth;
+            const currentSlide = Math.round(scrollLeft / slideWidth);
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            counter.textContent = `${currentSlide + 1} / 2`;
+        });
+
+        // Like functionality
+        const likeBtn = document.getElementById('likeBtn');
+        const heartOverlay = document.getElementById('heartOverlay');
+        let liked = false;
+
+        likeBtn.addEventListener('click', () => {
+            liked = !liked;
+            if (liked) {
+                likeBtn.classList.add('liked');
+                heartOverlay.classList.add('show');
+                setTimeout(() => heartOverlay.classList.remove('show'), 800);
+            } else {
+                likeBtn.classList.remove('liked');
+            }
+        });
+
+        // Double tap to like
+        let lastTap = 0;
+        gallery.addEventListener('touchend', function(e) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 300 && tapLength > 0) {
+                if (!liked) likeBtn.click();
+                e.preventDefault();
+            }
+            lastTap = currentTime;
+        });
+    </script>
+</body>
+</html>
